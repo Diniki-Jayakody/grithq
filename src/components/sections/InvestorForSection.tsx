@@ -109,7 +109,7 @@ export function InvestorForSection() {
           </div>
           {/* Center (spans both rows) */}
           <div className="md:col-span-4 md:col-start-5 md:row-span-2 md:row-start-1 md:self-center">
-            <InvestedProject business={rootstone} imageClassName="aspect-[3/2] md:scale-[1.06] md:origin-center" />
+          <InvestedProject business={rootstone} imageClassName="aspect-[16/9]" />
           </div>
           {/* Bottom-left */}
           <div className="md:col-span-4 md:col-start-1 md:row-start-2">
