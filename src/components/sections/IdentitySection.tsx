@@ -192,11 +192,12 @@ export function IdentitySection() {
         {profile && (
          <div id="leadership" className="leadership-section mt-16 md:mt-24 lg:mt-28">
           <SectionLabel variant="light">{identity.leadershipEyebrow}</SectionLabel>
-          <div className="mt-10 grid items-start gap-8 md:mt-14 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-              <div className="leadership-block order-1 lg:order-none lg:col-span-5 xl:col-span-5">
-                <div className="relative overflow-hidden">
+          <div className="mt-10 grid items-start gap-8 md:mt-14 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 lg:gap-14 xl:gap-16">
+              {/* Photo — 50% of the previous size */}
+              <div className="leadership-block">
+                <div className="relative w-[200px] overflow-hidden md:w-[240px] lg:w-[260px]">
                   <div className="absolute left-0 top-0 z-10 h-12 w-px bg-grithq-mauve/30" aria-hidden="true" />
-                  <div className="relative aspect-[3/4] max-h-[420px] overflow-hidden md:max-h-[480px] lg:max-h-[560px]">
+                  <div className="relative aspect-[3/4] overflow-hidden">
                     <img
                       src={profile.image}
                       alt={`${profile.name}, ${profile.role}`}
@@ -211,57 +212,54 @@ export function IdentitySection() {
                 </div>
               </div>
 
-              <div className="leadership-block order-2 flex flex-col justify-start lg:order-none lg:col-span-7 xl:col-span-7">
-              
-
-                <div className="mt-10 md:mt-12">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h4 className="font-display text-[clamp(1rem,2.5vw,1.25rem)] tracking-[0.12em] text-grithq-burgundy">
-                      {profile.nameDisplay}
-                    </h4>
-                    <a
-                      href={profile.linkedinHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={STRINGS.leadership.linkedinLabel}
-                      className={styles.linkedinIconButton}
-                      style={{ color: COLORS.linkedin }}
-                      onMouseEnter={() => setCursorState('open')}
-                      onMouseLeave={() => setCursorState('default')}
+              {/* Text — name aligned with the top of the photo */}
+              <div className="leadership-block flex min-w-0 flex-col justify-start">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h4 className="font-display text-[clamp(1rem,2.5vw,1.25rem)] tracking-[0.12em] text-grithq-burgundy">
+                    {profile.nameDisplay}
+                  </h4>
+                  <a
+                    href={profile.linkedinHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={STRINGS.leadership.linkedinLabel}
+                    className={styles.linkedinIconButton}
+                    style={{ color: COLORS.linkedin }}
+                    onMouseEnter={() => setCursorState('open')}
+                    onMouseLeave={() => setCursorState('default')}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-5 w-5"
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        className="h-5 w-5"
-                      >
-                        <path
-                          d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle
-                          cx="4"
-                          cy="4"
-                          r="2"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                        />
-                      </svg>
-                    </a>
-                  </div>
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <circle
+                        cx="4"
+                        cy="4"
+                        r="2"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
+                  </a>
                 </div>
 
-                <div className={`mt-8 max-w-xl space-y-5 md:mt-10 ${styles.letterBody}`}>
+                <div className={`mt-6 max-w-2xl space-y-5 md:mt-8 ${styles.letterBody}`}>
                   {STRINGS.leadership.biography.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
               </div>
             </div>
-          </div>
+            </div>
         )}
       </div>
     </section>
