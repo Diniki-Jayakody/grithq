@@ -33,11 +33,13 @@ function InvestedProject({
       onMouseEnter={() => !isMobile && setCursorState('open')}
       onMouseLeave={() => !isMobile && setCursorState('default')}
     >
-      <div className={`relative overflow-hidden border border-grithq-burgundy/10 ${imageClassName}`}>
+      {/* <div className={`relative overflow-hidden border border-grithq-burgundy/10 ${imageClassName}`}> */}
+      <div className={`relative overflow-hidden border border-grithq-burgundy/10 bg-grithq-burgundy/5 ${imageClassName}`}>
         <img
           src={business.image}
           alt={business.name}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
         />
         <div
