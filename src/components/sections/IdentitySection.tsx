@@ -255,8 +255,7 @@ export function IdentitySection() {
           <div className="mt-10 grid items-start gap-8 md:mt-14 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 lg:gap-14 xl:gap-16">
               {/* Photo — 50% of the previous size */}
               <div className="leadership-block">
-                <div className="relative w-[200px] overflow-hidden md:w-[240px] lg:w-[260px]">
-                  <div className="absolute left-0 top-0 z-10 h-12 w-px bg-grithq-mauve/30" aria-hidden="true" />
+              <div className="relative w-full overflow-hidden md:w-[240px] lg:w-[260px]">                  <div className="absolute left-0 top-0 z-10 h-12 w-px bg-grithq-mauve/30" aria-hidden="true" />
                   <div className="relative aspect-[3/4] overflow-hidden">
                     <img
                       src={profile.image}
