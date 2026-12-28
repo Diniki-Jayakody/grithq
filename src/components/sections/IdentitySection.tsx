@@ -83,63 +83,63 @@ function InvestmentAreaCell({
   )
 }
 
-const LEADERSHIP_VIDEO_URL = 'https://www.youtube.com/watch?v=2GR-P2uBuTU'
 const LEADERSHIP_VIDEO_ID = '2GR-P2uBuTU'
 const LEADERSHIP_VIDEO_TITLE = 'Dare to dream: When giving up is not an option'
 
-function LeadershipVideo() {
+function LeadershipVideoSection() {
+  const [playing, setPlaying] = useState(false)
   const { setCursorState } = useCursorState()
 
   return (
-    <a
-      href={LEADERSHIP_VIDEO_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Watch on YouTube: ${LEADERSHIP_VIDEO_TITLE} (opens in a new tab)`}
-      onMouseEnter={() => setCursorState('open')}
-      onMouseLeave={() => setCursorState('default')}
-      className="group mt-5 flex max-w-2xl items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grithq-mauve/70 md:mt-6 md:gap-5"
-    >
-      {/* Small thumbnail */}
-      <span className="relative block aspect-video w-24 shrink-0 overflow-hidden border border-grithq-burgundy/10 bg-grithq-burgundy/5 sm:w-28 md:w-32">
-        <img
-          src={`https://i.ytimg.com/vi/${LEADERSHIP_VIDEO_ID}/mqdefault.jpg`}
-          alt=""
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-        />
-        <span
-          className="absolute inset-0 bg-grithq-burgundy/25 transition-colors duration-300 group-hover:bg-grithq-burgundy/10"
-          aria-hidden="true"
-        />
-        <span
-          className="absolute top-1/2 left-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-grithq-offwhite/90 shadow transition-transform duration-300 group-hover:scale-110"
-          aria-hidden="true"
-        >
-          <svg viewBox="0 0 24 24" className="ml-0.5 h-3 w-3 fill-grithq-burgundy">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-      </span>
+    <div className="leadership-block mt-16 md:mt-20 lg:mt-24">
+      <p className="font-display text-[10px] tracking-[0.3em] text-grithq-mauve uppercase">
+        Watch his story . 11 Min
+      </p>
+      <h3 className="mt-3 font-display text-[clamp(1.25rem,2.4vw,1.85rem)] font-light leading-snug tracking-tight text-grithq-burgundy">
+        {LEADERSHIP_VIDEO_TITLE}
+      </h3>
 
-      {/* Text */}
-      <span className="min-w-0">
-        <span className="block font-display text-[10px] tracking-[0.3em] text-grithq-mauve uppercase">
-          Watch his story
-        </span>
-        <span className="mt-1 block text-sm text-grithq-burgundy transition-colors group-hover:text-grithq-deepAccent">
-          Dare to dream
-          <span className="mx-2 text-grithq-burgundy/25" aria-hidden="true">·</span>
-          <span className="text-grithq-burgundy/55">Calcey · 11 min</span>
-          <span
-            className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
+      <div className="relative mt-6 aspect-video w-full max-w-5xl overflow-hidden border border-grithq-burgundy/10 bg-grithq-burgundy/5 md:mt-8">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${LEADERSHIP_VIDEO_ID}?autoplay=1&rel=0`}
+            title={LEADERSHIP_VIDEO_TITLE}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            onMouseEnter={() => setCursorState('open')}
+            onMouseLeave={() => setCursorState('default')}
+            aria-label={`Play video: ${LEADERSHIP_VIDEO_TITLE}`}
+            className="group absolute inset-0 h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grithq-mauve/70"
           >
-            ↗
-          </span>
-        </span>
-      </span>
-    </a>
+            <img
+              src={`https://i.ytimg.com/vi/${LEADERSHIP_VIDEO_ID}/maxresdefault.jpg`}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
+            />
+            <span
+              className="absolute inset-0 bg-gradient-to-t from-grithq-burgundy/50 via-grithq-burgundy/10 to-transparent transition-colors duration-300"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-grithq-offwhite/90 shadow-lg transition-transform duration-300 group-hover:scale-110 md:h-20 md:w-20"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-grithq-burgundy md:h-7 md:w-7">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+
+    </div>
   )
 }
 
@@ -317,8 +317,8 @@ export function IdentitySection() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-                <LeadershipVideo/>
-              </div>
+                <LeadershipVideoSection />
+                </div>
             </div>
             </div>
         )}
