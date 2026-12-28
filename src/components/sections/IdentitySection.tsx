@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -80,6 +80,66 @@ function InvestmentAreaCell({
         />
       </Link>
     </article>
+  )
+}
+
+const LEADERSHIP_VIDEO_URL = 'https://www.youtube.com/watch?v=2GR-P2uBuTU'
+const LEADERSHIP_VIDEO_ID = '2GR-P2uBuTU'
+const LEADERSHIP_VIDEO_TITLE = 'Dare to dream: When giving up is not an option'
+
+function LeadershipVideo() {
+  const { setCursorState } = useCursorState()
+
+  return (
+    <a
+      href={LEADERSHIP_VIDEO_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Watch on YouTube: ${LEADERSHIP_VIDEO_TITLE} (opens in a new tab)`}
+      onMouseEnter={() => setCursorState('open')}
+      onMouseLeave={() => setCursorState('default')}
+      className="group mt-5 flex max-w-2xl items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grithq-mauve/70 md:mt-6 md:gap-5"
+    >
+      {/* Small thumbnail */}
+      <span className="relative block aspect-video w-24 shrink-0 overflow-hidden border border-grithq-burgundy/10 bg-grithq-burgundy/5 sm:w-28 md:w-32">
+        <img
+          src={`https://i.ytimg.com/vi/${LEADERSHIP_VIDEO_ID}/mqdefault.jpg`}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+        />
+        <span
+          className="absolute inset-0 bg-grithq-burgundy/25 transition-colors duration-300 group-hover:bg-grithq-burgundy/10"
+          aria-hidden="true"
+        />
+        <span
+          className="absolute top-1/2 left-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-grithq-offwhite/90 shadow transition-transform duration-300 group-hover:scale-110"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" className="ml-0.5 h-3 w-3 fill-grithq-burgundy">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      </span>
+
+      {/* Text */}
+      <span className="min-w-0">
+        <span className="block font-display text-[10px] tracking-[0.3em] text-grithq-mauve uppercase">
+          Watch his story
+        </span>
+        <span className="mt-1 block text-sm text-grithq-burgundy transition-colors group-hover:text-grithq-deepAccent">
+          Dare to dream
+          <span className="mx-2 text-grithq-burgundy/25" aria-hidden="true">·</span>
+          <span className="text-grithq-burgundy/55">Calcey · 11 min</span>
+          <span
+            className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          >
+            ↗
+          </span>
+        </span>
+      </span>
+    </a>
   )
 }
 
@@ -257,6 +317,7 @@ export function IdentitySection() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                <LeadershipVideo/>
               </div>
             </div>
             </div>
