@@ -95,7 +95,7 @@ function LeadershipVideoSection() {
       <p className="font-display text-[10px] tracking-[0.3em] text-grithq-mauve uppercase">
         Watch his story . 11 Min
       </p>
-      <h3 className="mt-3 font-display text-[clamp(1.25rem,2.4vw,1.85rem)] font-light leading-snug tracking-tight text-grithq-burgundy">
+      <h3 className="mt-3 font-display text-[clamp(0.85rem,2.2vw,1.5rem)] font-light leading-snug tracking-tight text-grithq-burgundy">
         {LEADERSHIP_VIDEO_TITLE}
       </h3>
 
@@ -254,7 +254,7 @@ export function IdentitySection() {
           <SectionLabel variant="light">{identity.leadershipEyebrow}</SectionLabel>
           <div className="mt-10 grid items-start gap-8 md:mt-14 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 lg:gap-14 xl:gap-16">
               {/* Photo — 50% of the previous size */}
-              <div className="leadership-block">
+              <div className="leadership-block md:self-center">
               <div className="relative w-full overflow-hidden md:w-[240px] lg:w-[260px]">                  <div className="absolute left-0 top-0 z-10 h-12 w-px bg-grithq-mauve/30" aria-hidden="true" />
                   <div className="relative aspect-[3/4] overflow-hidden">
                     <img
@@ -316,9 +316,10 @@ export function IdentitySection() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-                <LeadershipVideoSection />
                 </div>
             </div>
+            <LeadershipVideoSection />
+
             </div>
         )}
       </div>
