@@ -91,7 +91,7 @@ export const investmentFocusAreas: InvestmentFocusArea[] = [
     title: STRINGS.identity.investmentFocus.areas.hospitality.title,
     description: STRINGS.identity.investmentFocus.areas.hospitality.description,
     image: images.investmentFocus.hospitality,
-    href: ROUTES.portfolio,
+    href: `${ROUTES.portfolio.split('#')[0]}#hotels`,
     imageClassName: 'object-cover object-center',
   },
   {
@@ -132,6 +132,7 @@ export interface Project {
   deal?: ProjectDeal
   valueStatement?: string
   websiteHref?: string
+  videoHref?: string
 }
 
 export const projects: Project[] = [
@@ -141,23 +142,20 @@ export const projects: Project[] = [
     name: 'Asaya Sands',
     category: 'Hospitality / Real Estate',
     location: 'Southern Coast, Sri Lanka',
-    status: 'In Development',
+    status: 'Operational',
     developmentType: 'Destination Resort',
     shortDescription:
-      'A coastal hospitality property with guest rooms, shared workspace and a setting shaped by the landscape.',
+      'Asaya Sands is a beachfront boutique hotel in Mirissa, on Sri Lanka’s southern coast. It brings together relaxed coastal stays, exceptional connectivity, and world - class coworking spaces and meeting rooms.',
     description:
-      'Asaya Sands is a coastal hospitality property in southern Sri Lanka. It brings together guest stays, shared workspace, and a setting that remains closely connected to the surrounding landscape.',
-    overview: [
-      'The architecture is kept simple and open, so the buildings sit within the landscape rather than overpowering it.',
-      'Alongside guest accommodations, Asaya Sands offers shared workspace. The idea is to create a place that works equally well for rest and focused work.',
-    ],
+      'The architecture is simple and open, allowing the buildings to sit naturally within the surrounding landscape.',
+    overview: ['Designed for holidays, remote work, and team retreats, Asaya Sands offers space to unwind, focus, and come together - just steps from the ocean.'],
     vision:
-      'To build a coastal property with a clear identity and a long ownership view.',
+      '',
     heroImage: portfolioImages.asayaSands.hero,
     gallery: [...portfolioImages.asayaSands.gallery],
     featured: true,
     year: '2024',
-    valueStatement: 'The Best Aesthetic Coworking Space',
+    valueStatement: 'Work. Play. Stay.',
     websiteHref: EXTERNAL_LINKS.asayaSands,
   },
   {
@@ -169,31 +167,31 @@ export const projects: Project[] = [
     status: 'Under Development',
     developmentType: 'Destination Concept',
     shortDescription:
-      'A mountain destination concept planned around the highland setting and a quieter pace.',
+      '',
     description:
-      'Asaya Summit is a destination concept in the central highlands of Sri Lanka. The project is still under development.',
+      'Asaya Summit is an intimate mountain wellness retreat in Sri Lanka designed around nervous system regulation, physical vitality, and personal renewal.',
     overview: [
-      'It is planned around the mountain setting, with views, local materials and a slower pace of stay.',
-      'The concept sits between hospitality and residential use, with a long view rather than a short stay product.',
+      'Through immersive multi-day programs combining mindfulness, somatic therapy, movement, nature, and guided reflection, we help guests reset, build resilience, and return to life with greater clarity, energy, and balance.',
     ],
     vision:
-      'To create a mountain destination that feels specific to its place.',
+      'T',
+    videoHref: EXTERNAL_LINKS.asayaSummitVideo,
     heroImage: portfolioImages.asayaSummit.hero,
     gallery: [...portfolioImages.asayaSummit.gallery],
     featured: true,
     year: '2025',
-    valueStatement: 'Hidden Secret in a Mountain',
+    valueStatement: 'A Sanctuary for Mind, Body & Renewal',
   },
   {
     id: 'grithq',
     slug: 'grithq',
-    name: 'gritHQ',
+    name: 'Prime Commercial Property',
     category: 'Commercial Real Estate',
     location: 'Colombo, Sri Lanka',
     status: 'Operational',
     developmentType: 'Commercial Office',
     shortDescription:
-      'A commercial building in Colombo, designed as a modern workspace for lasting use.',
+      '',
     description:
       'gritHQ is a commercial building in Colombo. It is designed as a modern workspace for businesses that want a strong location and a lasting home.',
     overview: [
@@ -201,7 +199,7 @@ export const projects: Project[] = [
       'It is the holding company’s own commercial property and is now available for sale or rent.',
     ],
     vision:
-      'To own commercial space that businesses want to stay in over time.',
+      '',
     heroImage: portfolioImages.grithq.hero,
     gallery: [...portfolioImages.grithq.gallery],
     featured: true,
@@ -212,30 +210,6 @@ export const projects: Project[] = [
       route: ROUTES.grithqOpportunity,
     },
   },
-  // {
-  //   id: 'south-beach',
-  //   slug: 'south-beach',
-  //   name: 'South Beach',
-  //   category: 'Development / Real Estate',
-  //   location: 'Southern Coast, Sri Lanka',
-  //   status: 'Active Development',
-  //   developmentType: 'Mixed Use Coastal',
-  //   shortDescription:
-  //     'A coastal development on Sri Lanka’s southern coast, shaped by location and lifestyle.',
-  //   description:
-  //     'South Beach is a coastal development on Sri Lanka’s southern coast. The project is a luxury penthouse by the sea.',
-  //   overview: [
-  //     'The design looks to the coast, with outdoor space and a setting defined by the water.',
-  //     'It is planned as a lasting residential asset, not a generic seaside template.',
-  //   ],
-  //   vision:
-  //     'To create a coastal address that belongs to this place.',
-  //   heroImage: portfolioImages.southBeach.hero,
-  //   gallery: [...portfolioImages.southBeach.gallery],
-  //   featured: true,
-  //   year: '2024',
-  //   valueStatement: 'The Luxury Penthouse by Sea',
-  // },
 ]
 
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -305,6 +279,7 @@ export const investedBusinesses: InvestedBusiness[] = [
   {
     id: 'viridian',
     name: STRINGS.investorFor.projects.viridian,
+    image: images.invested.viridian,
     href: EXTERNAL_LINKS.investedProjects.Viridian,
   },
 ]
@@ -513,17 +488,17 @@ export const impactPillars: ImpactPillar[] = [
   {
     id: 'nourishment',
     title: 'Nourishment',
-    description: 'Helping provide nutritious meals to school children across the communities we work with.',
+    description: 'Helping provide nutritious meals to schoolchildren in the communities we work with.',
   },
   {
     id: 'education',
     title: 'Education',
-    description: 'Supporting schools and learning environments where children can learn, grow, and focus on their futures.',
+    description: 'Supporting schools and creating better spaces for children to learn.',
   },
   {
     id: 'community',
     title: 'Community',
-    description: 'Building lasting partnerships with local volunteers, teachers, and community leaders.',
+    description: 'Working alongside local volunteers, teachers and community leaders.',
   },
 ]
 
@@ -589,7 +564,7 @@ export const contactInfo = {
   whatsappDisplay: '[SAMPLE] Link to be confirmed',
   social: {
     linkedin: 'https://www.linkedin.com/company/grithq/',
-    instagram: 'https://instagram.com',
+    // instagram: 'https://instagram.com',
     // twitter: 'https://twitter.com',
   },
 }
@@ -603,7 +578,7 @@ export const identityVisual = {
 
 export const gritHQPropertyData = {
   id: 'grithq',
-  name: 'gritHQ',
+  name: 'Prime Commercial Property',
   route: ROUTES.grithqOpportunity,
   backHref: ROUTES.portfolio,
   inquiryHref: '#inquiry',
@@ -611,6 +586,10 @@ export const gritHQPropertyData = {
   category: 'Commercial Real Estate',
   location: 'Battaramulla, Sri Lanka',
   driveLink: EXTERNAL_LINKS.grithqPhotoDrive,
+  mapHref: EXTERNAL_LINKS.grithqMap,
+  gallery: portfolioImages.grithq.gallery,
+  galleryInitialCount: 3,
+  overlapImage: portfolioImages.grithq.gallery[0],
   commercialTerms: {
     sale: {
       label: STRINGS.opportunity.saleLabel,
@@ -618,13 +597,13 @@ export const gritHQPropertyData = {
     },
     rent: {
       label: STRINGS.opportunity.rentLabel,
-      value: 'LKR 8.5 Million + VAT',
+      value: 'LKR 8.5 Mn + VAT',
     },
   },
   executiveSummary: [
-    'We are pleased to present this exceptional commercial opportunity at a modern, fully furnished office complex designed to meet the demanding requirements of modern corporations.',
-    'This premium property offers nearly 25,000 sq ft of total floor area across six floors. It is located in the heart of Battaramulla\'s thriving business district.',
-    'The building provides capacity for 381 occupants, with 266 individual workstations and comprehensive meeting facilities for 50.',
+    'We are pleased to present this exceptional commercial opportunity: a state-of-the-art, fully furnished office complex designed to meet the demanding requirements of modern corporations.',
+    'This premium property offers 24,746 sq ft of covered floor area across six floors, plus 3,772 sq ft of open parking, in the heart of Battaramulla’s thriving business district.',
+    'The building accommodates up to 331 occupants, with 266 workspaces (including six conference rooms seating 50) and 65 additional seats in collaboration and break areas.',
   ],
   keyFigures: [
     { value: '24,746', label: 'SQ FT COVERED' },
@@ -698,7 +677,7 @@ export const gritHQPropertyData = {
     'Four soundproof phone booths with integrated power and data connections',
     'Double pane glass frontage for superior insulation and noise reduction',
     'Professional grade flooring and lighting',
-    '160KW generator',
+    '160 kW generator',
     'All floors and meeting rooms have air conditioning except the 5th floor',
     'Each floor has a mini pantry',
     'Larger pantry and bar on the 5th floor',

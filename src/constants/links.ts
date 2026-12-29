@@ -19,15 +19,19 @@ export const EXTERNAL_LINKS = {
     Dossiers: 'https://www.dossiers.wiki',
     FlashHealth: 'https://flash.health',
     MagicUnbound: 'https://www.magicunbound.co',
-    Rootstone: 'https://rootstone.io',
+    Rootstone: 'https://rootstone.co/',
     Viridian: 'https://viridian.fund/',
   },
 
   satkara: {
     calcey: 'https://calcey.com/satkara/',
-    karu: 'https://karu.com/satkara/',
+    karu: 'https://www.karunalanka.org/',
   },
 
+  karunaTrust: 'https://www.karunalanka.org/',
+
   asayaSands: 'https://asaya.lk/',
+  asayaSummitVideo: 'https://www.youtube.com/watch?v=e7kw97DSM6Y',
+  grithqMap: 'https://maps.app.goo.gl/rn2m3xMSUspSxbqA9',
   mangalaLinkedIn: 'https://www.linkedin.com/in/mangala',
 } as const

@@ -1,8 +1,8 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { DisplayText } from '@/components/typography/DisplayText'
 import { SectionLabel } from '@/components/typography/SectionLabel'
 import {
@@ -10,7 +10,6 @@ import {
   leadershipProfiles,
 } from '@/constants/data'
 import { STRINGS } from '@/constants/strings'
-import { ROUTES } from '@/constants/links'
 import { styles } from '@/styles/styles'
 import { ArchitecturalGrid } from '@/components/grid/ArchitecturalGrid'
 import { useCursorState } from '@/hooks/useCursorState'
@@ -59,7 +58,6 @@ function InvestmentAreaCell({
           />
         </div>
       </div>
-      <div className="mt-5 h-px w-full bg-grithq-burgundy/20" aria-hidden="true" />
       <p className="mt-5 font-display text-[10px] tracking-[0.3em] text-grithq-burgundy md:text-xs">
         {area.number}
       </p>
@@ -82,6 +80,66 @@ function InvestmentAreaCell({
         />
       </Link>
     </article>
+  )
+}
+
+const LEADERSHIP_VIDEO_ID = '2GR-P2uBuTU'
+const LEADERSHIP_VIDEO_TITLE = 'Dare to dream: When giving up is not an option'
+
+function LeadershipVideoSection() {
+  const [playing, setPlaying] = useState(false)
+  const { setCursorState } = useCursorState()
+
+  return (
+    <div className="leadership-block mt-16 md:mt-20 lg:mt-24">
+      <p className="font-display text-[10px] tracking-[0.3em] text-grithq-mauve uppercase">
+        Watch his story . 11 Min
+      </p>
+      <h3 className="mt-3 font-display text-[clamp(1.25rem,2.4vw,1.85rem)] font-light leading-snug tracking-tight text-grithq-burgundy">
+        {LEADERSHIP_VIDEO_TITLE}
+      </h3>
+
+      <div className="relative mt-6 aspect-video w-full max-w-5xl overflow-hidden border border-grithq-burgundy/10 bg-grithq-burgundy/5 md:mt-8">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${LEADERSHIP_VIDEO_ID}?autoplay=1&rel=0`}
+            title={LEADERSHIP_VIDEO_TITLE}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            onMouseEnter={() => setCursorState('open')}
+            onMouseLeave={() => setCursorState('default')}
+            aria-label={`Play video: ${LEADERSHIP_VIDEO_TITLE}`}
+            className="group absolute inset-0 h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grithq-mauve/70"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${LEADERSHIP_VIDEO_ID}/maxresdefault.jpg`}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
+            />
+            <span
+              className="absolute inset-0 bg-gradient-to-t from-grithq-burgundy/50 via-grithq-burgundy/10 to-transparent transition-colors duration-300"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-grithq-offwhite/90 shadow-lg transition-transform duration-300 group-hover:scale-110 md:h-20 md:w-20"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-grithq-burgundy md:h-7 md:w-7">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+
+    </div>
   )
 }
 
@@ -162,9 +220,11 @@ export function IdentitySection() {
 
           <div className="identity-reveal min-w-0 md:justify-self-end lg:pt-10">
             <ul className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-1 lg:gap-y-5">
-              {STRINGS.identity.grit.letters.map((item) => (
+            {STRINGS.identity.grit.letters.map((item, _index) => (
                 <li key={item.letter} className="flex flex-col gap-2 lg:flex-row lg:items-baseline lg:gap-5">
-                  <span className={styles.gritLetter}>{item.letter}</span>
+                  <span className={`${styles.gritLetter} inline-block w-[0.8em] shrink-0 text-center`}>
+                    {item.letter}
+                  </span>                 
                   <span className={styles.gritWord}>{item.word}</span>
                 </li>
               ))}
@@ -176,16 +236,6 @@ export function IdentitySection() {
         <div className="investment-focus mt-16 md:mt-24 lg:mt-28">
           <SectionLabel variant="light">{focus.eyebrow}</SectionLabel>
           <div className="max-w-3xl">
-            {/* <DisplayText
-              as="h3"
-              className={`identity-reveal ${styles.identityFocusHeading}`}
-            >
-              {focus.heading.map((line, i) => (
-                <span key={line} className={i > 0 ? 'block' : undefined}>
-                  {line}
-                </span>
-              ))}
-            </DisplayText> */}
             <p className={`identity-reveal mt-6 max-w-2xl ${styles.bodyTextMutedLight}`}>
               {focus.subtext}
             </p>
@@ -196,38 +246,17 @@ export function IdentitySection() {
               <InvestmentAreaCell key={area.id} area={area} />
             ))}
           </div>
-
-          <div className="identity-reveal mt-14 md:mt-16">
-            <blockquote className="max-w-3xl">
-              <p className="font-display text-[clamp(1.25rem,3vw,2rem)] font-light leading-snug text-grithq-burgundy">
-                {focus.closing.statement.map((line, i) => (
-                  <span key={line} className={i > 0 ? 'block' : undefined}>
-                    {line}
-                  </span>
-                ))}
-              </p>
-            </blockquote>
-            <a
-              href={focus.closing.ctaHref}
-              className="group mt-8 inline-flex items-center gap-3 font-display text-xs tracking-[0.25em] text-grithq-deepAccent transition-colors duration-300 hover:text-grithq-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grithq-mauve/70 focus-visible:ring-offset-2 focus-visible:ring-offset-grithq-offwhite"
-            >
-              {focus.closing.cta}
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.5}
-              />
-            </a>
-          </div>
         </div>
 
         {/* ─── LEADERSHIP ───────────────────────────────────────────────── */}
         {profile && (
-          <div id="leadership" className="leadership-section mt-16 md:mt-24 lg:mt-28">
-            <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-              <div className="leadership-block order-1 lg:order-none lg:col-span-5 xl:col-span-5">
-                <div className="relative overflow-hidden">
-                  <div className="absolute left-0 top-0 z-10 h-12 w-px bg-grithq-mauve/30" aria-hidden="true" />
-                  <div className="relative aspect-[3/4] max-h-[420px] overflow-hidden md:max-h-[480px] lg:max-h-[560px]">
+         <div id="leadership" className="leadership-section mt-16 md:mt-24 lg:mt-28">
+          <SectionLabel variant="light">{identity.leadershipEyebrow}</SectionLabel>
+          <div className="mt-10 grid items-start gap-8 md:mt-14 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 lg:gap-14 xl:gap-16">
+              {/* Photo — 50% of the previous size */}
+              <div className="leadership-block">
+              <div className="relative w-full overflow-hidden md:w-[240px] lg:w-[260px]">                  <div className="absolute left-0 top-0 z-10 h-12 w-px bg-grithq-mauve/30" aria-hidden="true" />
+                  <div className="relative aspect-[3/4] overflow-hidden">
                     <img
                       src={profile.image}
                       alt={`${profile.name}, ${profile.role}`}
@@ -242,79 +271,55 @@ export function IdentitySection() {
                 </div>
               </div>
 
-              <div className="leadership-block order-2 flex flex-col justify-start lg:order-none lg:col-span-7 xl:col-span-7">
-                <p className={styles.eyebrowLight}>{identity.leadershipEyebrow}</p>
-
-                {/* <DisplayText
-                  as="h3"
-                  className={styles.identityFocusHeading}
-                >
-                  {identity.leadershipHeading.map((line, i) => (
-                    <span key={line} className={i > 0 ? 'block' : undefined}>
-                      {line}
-                    </span>
-                  ))}
-                </DisplayText> */}
-
-                <div className="mt-10 md:mt-12">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h4 className="font-display text-[clamp(1rem,2.5vw,1.25rem)] tracking-[0.12em] text-grithq-burgundy">
-                      {profile.nameDisplay}
-                    </h4>
-                    <a
-                      href={profile.linkedinHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={STRINGS.leadership.linkedinLabel}
-                      className={styles.linkedinIconButton}
-                      style={{ color: COLORS.linkedin }}
-                      onMouseEnter={() => setCursorState('open')}
-                      onMouseLeave={() => setCursorState('default')}
+              {/* Text — name aligned with the top of the photo */}
+              <div className="leadership-block flex min-w-0 flex-col justify-start">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h4 className="font-display text-[clamp(1rem,2.5vw,1.25rem)] tracking-[0.12em] text-grithq-burgundy">
+                    {profile.nameDisplay}
+                  </h4>
+                  <a
+                    href={profile.linkedinHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={STRINGS.leadership.linkedinLabel}
+                    className={styles.linkedinIconButton}
+                    style={{ color: COLORS.linkedin }}
+                    onMouseEnter={() => setCursorState('open')}
+                    onMouseLeave={() => setCursorState('default')}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-5 w-5"
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        className="h-5 w-5"
-                      >
-                        <path
-                          d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle
-                          cx="4"
-                          cy="4"
-                          r="2"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                        />
-                      </svg>
-                    </a>
-                  </div>
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <circle
+                        cx="4"
+                        cy="4"
+                        r="2"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
+                  </a>
                 </div>
 
-                <div className={`mt-8 max-w-xl space-y-5 md:mt-10 ${styles.letterBody}`}>
+                <div className={`mt-6 max-w-2xl space-y-5 md:mt-8 ${styles.letterBody}`}>
                   {STRINGS.leadership.biography.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-
-                {/* <Link
-                  to={ROUTES.messageFromMangala}
-                  className="group mt-8 inline-flex min-h-11 items-center gap-3 font-display text-xs tracking-[0.22em] text-grithq-deepAccent transition-colors duration-300 hover:text-grithq-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grithq-mauve/70 focus-visible:ring-offset-2 focus-visible:ring-offset-grithq-offwhite md:mt-10"
-                >
-                  {STRINGS.leadership.messageCta}
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    strokeWidth={1.5}
-                  />
-                </Link> */}
-              </div>
+                <LeadershipVideoSection />
+                </div>
             </div>
-          </div>
+            </div>
         )}
       </div>
     </section>
